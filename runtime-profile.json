@@ -1,0 +1,27 @@
+{
+  "name": "November 8, 2026 compatibility runtime",
+  "upstreamPackagerCommit": "d690225b9f326c98be617a51c7c65f76758048ee",
+  "upstreamPackagerVersion": "3.14.0",
+  "libraries": {
+    "scratch-vm": {
+      "source": "github:TurboWarp/scratch-vm#f26ff67e951258a84d25cad3acaf8804eb202318",
+      "revision": "f26ff67e951258a84d25cad3acaf8804eb202318"
+    },
+    "scratch-render": {
+      "source": "github:TurboWarp/scratch-render#430b44fbff2040198ce526b05bae4f59f4e530ce",
+      "revision": "430b44fbff2040198ce526b05bae4f59f4e530ce"
+    },
+    "scratch-audio": {
+      "source": "github:TurboWarp/scratch-audio#dc47bf3bc177289531ed8a4fb616fed895dc303a",
+      "revision": "dc47bf3bc177289531ed8a4fb616fed895dc303a"
+    },
+    "@turbowarp/scratch-storage": {
+      "source": "2.0.0",
+      "version": "2.0.0"
+    },
+    "@turbowarp/scratch-svg-renderer": {
+      "source": "1.1.0",
+      "version": "1.1.0"
+    }
+  }
+}

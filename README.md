@@ -1,3 +1,39 @@
+# ScratchSekai Packager
+
+A TurboWarp Packager fork with the runtime used by ScratchSekai's November 8, 2026 Packager build, kept stable for repeatable exports.
+
+Planned site: https://oxygenv2.github.io/scratchsekai-packager/
+
+## Runtime baseline
+
+The source baseline is TurboWarp/packager commit [`d690225b9f326c98be617a51c7c65f76758048ee`](https://github.com/TurboWarp/packager/commit/d690225b9f326c98be617a51c7c65f76758048ee), dated November 8, 2026. This is Packager 3.14.0 plus the source fixes available on that date.
+
+The runtime is locked in both `package.json` and `package-lock.json`:
+
+| Library | Exact baseline |
+| --- | --- |
+| scratch-vm | `f26ff67e951258a84d25cad3acaf8804eb202318` |
+| scratch-render | `430b44fbff2040198ce526b05bae4f59f4e530ce` |
+| scratch-audio | `dc47bf3bc177289531ed8a4fb616fed895dc303a` |
+| @turbowarp/scratch-storage | `2.0.0` |
+| @turbowarp/scratch-svg-renderer | `1.1.0` |
+
+`runtime-profile.json` records these values. CI rejects accidental changes to the profile or lockfile. Runtime dependency updates are manual; Dependabot ignores these five components.
+
+This baseline registers custom-font CSS without waiting for the browser's font-loading promises before project startup. A regression test ensures project loading completes even if the native font-loading promise never settles, while both custom fonts remain registered.
+
+## Building and hosting
+
+The GitHub Actions deployment workflow installs dependencies, checks the runtime pins, runs the font regression and upstream Packager tests, and builds both the static website and a downloadable `standalone.html`. All installation and compilation happen on GitHub's runner. Using the hosted site or standalone Packager requires no local development setup.
+
+GitHub Pages must use **GitHub Actions** as its build source. Deployment accepts `master` or the compatibility branch `scratchsekai-nov08`. The generated website uses relative runtime paths, including when hosted under `/scratchsekai-packager/`.
+
+The original source license and notices are retained. The upstream README is also preserved as [UPSTREAM-README.md](UPSTREAM-README.md).
+
+---
+
+## Upstream project
+
 # TurboWarp Packager
 
 https://packager.turbowarp.org/
