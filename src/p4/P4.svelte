@@ -9,7 +9,6 @@
   import Progress from './Progress.svelte';
   import Modals from './Modals.svelte';
   import News from './News.svelte';
-  import runtimeProfile from '../../runtime-profile.json';
   import {progress, theme, error} from './stores';
   import {isSupported, isSafari, isStandalone, version} from './environment';
   import {
@@ -135,7 +134,6 @@
   <Section accent={ACCENT_COLOR}>
     <div>
       <h1>{APP_NAME}</h1>
-      <p>{runtimeProfile.name}. Runtime updates are manual.</p>
       {#if version}
         <p class="version">
           {version}
