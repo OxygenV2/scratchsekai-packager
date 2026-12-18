@@ -7,3 +7,9 @@ updates:
     allow:
       - dependency-name: "@turbowarp/*"
       - dependency-name: "scratch-*"
+    ignore:
+      - dependency-name: "scratch-vm"
+      - dependency-name: "scratch-render"
+      - dependency-name: "scratch-audio"
+      - dependency-name: "@turbowarp/scratch-storage"
+      - dependency-name: "@turbowarp/scratch-svg-renderer"
