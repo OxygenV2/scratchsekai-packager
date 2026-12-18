@@ -1,10 +1,8 @@
 name: Build
 
 on:
-  push:
-    branches: [ master ]
   pull_request:
-    branches: [ master ]
+    branches: [ master, scratchsekai-nov08 ]
 
 jobs:
   build:
@@ -19,7 +17,13 @@ jobs:
         node-version: 24
         cache: npm
     - name: Install dependencies
-      run: npm ci
+      run: |
+        git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
+        npm ci --no-audit --no-fund
+    - name: Verify runtime and font-loading regression
+      run: |
+        node scripts/check-runtime.cjs --installed
+        npm run test-runtime
     - name: Build
       run: npm run build
     - name: Test
