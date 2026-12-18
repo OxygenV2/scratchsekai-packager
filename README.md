@@ -1,44 +1,10 @@
-# ScratchSekai Packager
-
-A TurboWarp Packager fork with the runtime used by ScratchSekai's November 8, 2026 Packager build, kept stable for repeatable exports.
-
-Planned site: https://oxygenv2.github.io/scratchsekai-packager/
-
-## Runtime baseline
-
-The source baseline is TurboWarp/packager commit [`d690225b9f326c98be617a51c7c65f76758048ee`](https://github.com/TurboWarp/packager/commit/d690225b9f326c98be617a51c7c65f76758048ee), dated November 8, 2026. This is Packager 3.14.0 plus the source fixes available on that date.
-
-The runtime is locked in both `package.json` and `package-lock.json`:
-
-| Library | Exact baseline |
-| --- | --- |
-| scratch-vm | `f26ff67e951258a84d25cad3acaf8804eb202318` |
-| scratch-render | `430b44fbff2040198ce526b05bae4f59f4e530ce` |
-| scratch-audio | `dc47bf3bc177289531ed8a4fb616fed895dc303a` |
-| @turbowarp/scratch-storage | `2.0.0` |
-| @turbowarp/scratch-svg-renderer | `1.1.0` |
-
-`runtime-profile.json` records these values. CI rejects accidental changes to the profile or lockfile. Runtime dependency updates are manual; Dependabot ignores these five components.
-
-This baseline registers custom-font CSS without waiting for the browser's font-loading promises before project startup. A regression test ensures project loading completes even if the native font-loading promise never settles, while both custom fonts remain registered.
-
-## Building and hosting
-
-The GitHub Actions deployment workflow installs dependencies, checks the runtime pins, runs the font regression and upstream Packager tests, and builds both the static website and a downloadable `standalone.html`. All installation and compilation happen on GitHub's runner. Using the hosted site or standalone Packager requires no local development setup.
-
-GitHub Pages must use **GitHub Actions** as its build source. Deployment accepts `master` or the compatibility branch `scratchsekai-nov08`. The generated website uses relative runtime paths, including when hosted under `/scratchsekai-packager/`.
-
-The original source license and notices are retained. The upstream README is also preserved as [UPSTREAM-README.md](UPSTREAM-README.md).
-
----
-
-## Upstream project
-
 # TurboWarp Packager
 
-https://packager.turbowarp.org/
+https://oxygenv2.github.io/scratchsekai-packager/
 
 Converts Scratch projects into HTML files, zip archives, or executable programs for Windows, macOS, and Linux.
+
+This fork uses the November 8, 2026 TurboWarp runtime. The original packager is at https://packager.turbowarp.org/.
 
 ## Development
 
@@ -85,6 +51,8 @@ If you want to change the scratch-vm/scratch-render/scratch-audio/scratch-storag
  - `npm install` or `npm link` your package. The package name does not matter.
  - Update src/scaffolding/scratch-libraries.js to import the packages with the name you have. (some of our packages are prefixed with `@turbowarp/` while others are still just `scratch-vm` -- just make sure they match yours)
 
+This fork also records runtime versions in `runtime-profile.json`. Update that file and the lockfile together if you change the runtime, then run `npm run check-runtime`.
+
 Then just rebuild. You can even install a vanilla scratch-vm and all core functionality will still work (but optional features such as interpolation, high quality pen, stage size, etc. may not work)
 
 Note that npm is a very buggy piece of software and our dependency tree is very large. Occasionally you might get errors about missing dependencies, which should go away if you run `npm install`.
@@ -98,7 +66,7 @@ We use GitHub Actions and GitHub Pages to manage our deployment. If you want to 
  - Fork the repository on GitHub and push your changes.
  - Go to your fork's settings on GitHub and enable GitHub Pages with the source set to GitHub Actions.
  - Go to the "Actions" tab and enable GitHub Actions if it isn't already enabled.
- - Push commits to the "master" branch.
+ - Push commits to the "scratchsekai-nov08" branch, or run the deployment workflow from the Actions tab.
  - In a few minutes, your site will automatically be built and deployed to GitHub Pages.
 
 ### Branding
@@ -111,11 +79,11 @@ Large files such as NW.js, Electron, and WKWebView executables are stored on an 
 
 ### Service worker
 
-Set the environment variable `ENABLE_SERVICE_WORKER` to `1` to enable service worker for offline support (experimental, not 100% reliable). This is not recommended in development. Our GitHub Actions deploy script uses this by default.
+Set the environment variable `ENABLE_SERVICE_WORKER` to `1` to enable service worker for offline support (experimental, not 100% reliable). This is not recommended in development. It is disabled by default in this fork.
 
 ## Standalone builds
 
-The packager supports generating "standalone builds" that are single HTML files containing the entire packager. Large files such as Electron binaries will still be downloaded from a remote server as needed. You can download prebuilt standalone builds from [our GitHub releases](https://github.com/TurboWarp/packager/releases). These can be useful if our website is blocked or you don't have a reliable internet connection. Note that standalone builds do not contain an update checker, so do check on your own occasionally.
+The packager supports generating "standalone builds" that are single HTML files containing the entire packager. Large files such as Electron binaries will still be downloaded from a remote server as needed. You can download the [standalone packager](https://oxygenv2.github.io/scratchsekai-packager/standalone.html). These can be useful if our website is blocked or you don't have a reliable internet connection. Note that standalone builds do not contain an update checker, so do check on your own occasionally.
 
 To make a production standalone build locally:
 
